@@ -48,3 +48,24 @@ def test_catalogue_empty_until_real_products_are_verified():
 
     assert catalog.PRODUCT_CATALOGUE == []
     assert list_catalogue_products() == []
+
+
+def test_catalogue_api_returns_empty_list_until_products_are_verified():
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    with TestClient(app) as client:
+        response = client.get("/api/v1/catalogue?market=peru")
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_catalogue_api_validates_filters_and_pagination():
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    with TestClient(app) as client:
+        invalid_market = client.get("/api/v1/catalogue?market=moon")
+        invalid_limit = client.get("/api/v1/catalogue?limit=500")
+    assert invalid_market.status_code == 422
+    assert invalid_limit.status_code == 422
