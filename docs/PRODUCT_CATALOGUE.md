@@ -37,3 +37,24 @@ catalogue with invented or placeholder commercial products.
 3. Mark the record `verified` only after all mandatory checks pass.
 4. Recheck availability and prices periodically; expire stale market-specific prices.
 5. Keep a record's status at `pending_review` if any key field is uncertain.
+
+
+## Initial reviewed records (2026-12-22)
+The initial seed contains four Peru-localized CeraVe product records and one
+international-market reference record:
+- CeraVe Limpiador Facial Hidratante (Peru).
+- CeraVe Crema Hidratante (Peru).
+- CeraVe Loción Hidratante Para Uso Diario (Peru).
+- CeraVe Sérum Retinol Antimarcas (Peru).
+- The Ordinary Niacinamide 10% + Zinc 1% (international reference; official US regional store).
+
+The ingredient lists and directions are transcribed from the cited manufacturer product pages.
+CeraVe's Peru pages also expose Peruvian sanitary registration identifiers. Manufacturer
+pages warn that formulas may change, so the package INCI must be checked at point of use.
+The Ordinary record is not evidence of Peru distribution; it is categorized as an
+international reference only.
+
+Prices and stock are intentionally null because the manufacturer pages used for these
+records do not provide a stable verified price/stock record. A product page is not proof
+that the item is currently in stock. The first data set is a reviewed seed, not a complete
+market survey or a clinical endorsement.
