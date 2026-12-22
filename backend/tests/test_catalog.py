@@ -46,7 +46,7 @@ def test_catalogue_filters_market_category_and_search(monkeypatch):
 def test_seed_catalogue_contains_only_source_reviewed_records():
     import app.catalog as catalog
 
-    assert len(catalog.PRODUCT_CATALOGUE) == 4
+    assert len(catalog.PRODUCT_CATALOGUE) == 5
     assert all(p.verification_status == "verified" for p in catalog.PRODUCT_CATALOGUE)
     assert all(str(p.ingredient_source_url).startswith("https://") for p in catalog.PRODUCT_CATALOGUE)
     assert {market for p in catalog.PRODUCT_CATALOGUE for market in p.markets} == {
@@ -63,7 +63,7 @@ def test_catalogue_api_returns_verified_peru_and_international_products():
         international = client.get("/api/v1/catalogue?market=international")
     assert peru.status_code == 200
     assert international.status_code == 200
-    assert len(peru.json()) == 3
+    assert len(peru.json()) == 4
     assert len(international.json()) == 1
     assert all("peru" in item["markets"] for item in peru.json())
     assert all("international" in item["markets"] for item in international.json())
