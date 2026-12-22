@@ -43,21 +43,30 @@ def test_catalogue_filters_market_category_and_search(monkeypatch):
     assert list_catalogue_products(query="pending") == []
 
 
-def test_catalogue_empty_until_real_products_are_verified():
+def test_seed_catalogue_contains_only_source_reviewed_records():
     import app.catalog as catalog
 
-    assert catalog.PRODUCT_CATALOGUE == []
-    assert list_catalogue_products() == []
+    assert len(catalog.PRODUCT_CATALOGUE) == 4
+    assert all(p.verification_status == "verified" for p in catalog.PRODUCT_CATALOGUE)
+    assert all(str(p.ingredient_source_url).startswith("https://") for p in catalog.PRODUCT_CATALOGUE)
+    assert {market for p in catalog.PRODUCT_CATALOGUE for market in p.markets} == {
+        "peru", "international"
+    }
 
 
-def test_catalogue_api_returns_empty_list_until_products_are_verified():
+def test_catalogue_api_returns_verified_peru_and_international_products():
     from fastapi.testclient import TestClient
     from app.main import app
 
     with TestClient(app) as client:
-        response = client.get("/api/v1/catalogue?market=peru")
-    assert response.status_code == 200
-    assert response.json() == []
+        peru = client.get("/api/v1/catalogue?market=peru")
+        international = client.get("/api/v1/catalogue?market=international")
+    assert peru.status_code == 200
+    assert international.status_code == 200
+    assert len(peru.json()) == 3
+    assert len(international.json()) == 1
+    assert all("peru" in item["markets"] for item in peru.json())
+    assert all("international" in item["markets"] for item in international.json())
 
 
 def test_catalogue_api_validates_filters_and_pagination():
