@@ -53,8 +53,211 @@ class CatalogueProduct(BaseModel):
     verification_notes: str = Field(min_length=1, max_length=1000)
 
 
-# Intentionally empty until each record has been checked against its sources.
-PRODUCT_CATALOGUE: list[CatalogueProduct] = []
+# Seeded with a small, source-reviewed launch set. Prices and live stock are
+# deliberately omitted unless a stable, market-specific source is verified.
+PRODUCT_CATALOGUE: list[CatalogueProduct] = [
+    CatalogueProduct(**record)
+    for record in [
+    {
+        "id": "cerave-moisturizing-cream-pe",
+        "brand": "CeraVe",
+        "name": "Crema Hidratante",
+        "category": "moisturizer",
+        "markets": [
+            "peru"
+        ],
+        "product_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/crema-hidratante",
+        "ingredients": [
+            "Aqua / Agua / Eau",
+            "Glicerina",
+            "Alcohol Cetearílico",
+            "Triglicérido Caprílico/Cáprico",
+            "Alcohol Cetílico",
+            "Ceteareth-20",
+            "Petrolato",
+            "Fosfato de Potasio",
+            "Ceramida NP",
+            "Ceramida AP",
+            "Ceramida EOP",
+            "Carbómero",
+            "Dimeticona",
+            "Metosulfato de Behentrimonio",
+            "Lauroil Lactilato de Sodio",
+            "Hialuronato de Sodio",
+            "Colesterol",
+            "Fenoxietanol",
+            "EDTA Disódico",
+            "Fosfato Dipotásico",
+            "Tocoferol",
+            "Fitoesfingosina",
+            "Goma Xantana",
+            "Etilhexilglicerina"
+        ],
+        "directions": "Aplicar generosamente tantas veces como sea necesario, o según indicación profesional.",
+        "warnings": [
+            "Evitar el contacto con los ojos; si ocurre, aclarar con agua.",
+            "Si aparece una reacción desfavorable, suspender el uso; si persiste, consultar a un profesional.",
+            "La lista puede cambiar: comprobar siempre el envase."
+        ],
+        "claims": [
+            "La ficha peruana la describe para piel seca y muy seca de rostro y cuerpo.",
+            "Sin perfume; no comedogénica, según fabricante."
+        ],
+        "ingredient_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/crema-hidratante",
+        "product_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/crema-hidratante",
+        "verified_at": "2026-12-22",
+        "verification_status": "verified",
+        "verification_notes": "Ficha oficial CeraVe Perú: nombre, uso, lista INCI, advertencias y registro sanitario NSOC34301-18PE revisados. No se registró precio ni stock; el fabricante advierte que la fórmula puede actualizarse."
+    },
+    {
+        "id": "cerave-daily-moisturizing-lotion-pe",
+        "brand": "CeraVe",
+        "name": "Loción Hidratante Para Uso Diario",
+        "category": "moisturizer",
+        "markets": [
+            "peru"
+        ],
+        "product_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/loci%C3%B3n-hidratante-para-uso-diario",
+        "ingredients": [
+            "Aqua / Agua / Eau",
+            "Glicerina",
+            "Triglicérido Caprílico/Cáprico",
+            "Alcohol Cetearílico",
+            "Alcohol Cetílico",
+            "Fosfato de Potasio",
+            "Ceramida NP",
+            "Ceramida AP",
+            "Ceramida EOP",
+            "Carbómero",
+            "Dimeticona",
+            "Ceteareth-20",
+            "Metosulfato de Behentrimonio",
+            "Metilparabeno",
+            "Lauroil Lactilato de Sodio",
+            "Colesterol",
+            "EDTA Disódico",
+            "Fosfato Dipotásico",
+            "Propilparabeno",
+            "Ácido Hialurónico Hidrolizado",
+            "Fitoesfingosina",
+            "Goma Xantana",
+            "Polisorbato 20",
+            "Poligliceril-3 Diisoestearato"
+        ],
+        "directions": "Aplicar generosamente tantas veces como sea necesario, o según indicación profesional.",
+        "warnings": [
+            "Si aparece una reacción desfavorable, suspender el uso; si persiste, consultar a un profesional.",
+            "La lista puede cambiar: comprobar siempre el envase."
+        ],
+        "claims": [
+            "La ficha peruana la describe para piel normal a seca.",
+            "Textura ligera, sin aceite y sin perfume, según fabricante."
+        ],
+        "ingredient_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/loci%C3%B3n-hidratante-para-uso-diario",
+        "product_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/loci%C3%B3n-hidratante-para-uso-diario",
+        "verified_at": "2026-12-22",
+        "verification_status": "verified",
+        "verification_notes": "Ficha oficial CeraVe Perú: nombre, uso, lista INCI, advertencias y registro sanitario NSOC34046-18PE revisados. No se registró precio ni stock; el fabricante advierte que la fórmula puede actualizarse."
+    },
+    {
+        "id": "cerave-resurfacing-retinol-serum-pe",
+        "brand": "CeraVe",
+        "name": "Sérum Retinol Antimarcas",
+        "category": "serum",
+        "markets": [
+            "peru"
+        ],
+        "product_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/serum-retinol-antimarcas",
+        "ingredients": [
+            "Aqua / Water",
+            "Propanediol",
+            "Dimethicone",
+            "Cetearyl Ethylhexanoate",
+            "Niacinamide",
+            "Ammonium Polyacryloyldimethyl Taurate",
+            "Dipotassium Glycyrrhizate",
+            "Hydrogenated Lecithin",
+            "Potassium Phosphate",
+            "Ceramide NP",
+            "Ceramide AP",
+            "Ceramide EOP",
+            "Carbomer",
+            "Cetearyl Alcohol",
+            "Behentrimonium Methosulfate",
+            "Dimethiconol",
+            "Lecithin",
+            "Sodium Citrate",
+            "Retinol",
+            "Sodium Hyaluronate",
+            "Sodium Lauroyl Lactylate",
+            "Cholesterol",
+            "Phenoxyethanol",
+            "Alcohol",
+            "Isopropyl Myristate",
+            "Caprylyl Glycol",
+            "Citric Acid",
+            "Trisodium Ethylenediamine Disuccinate",
+            "Pentylene Glycol",
+            "Phytosphingosine",
+            "Xanthan Gum",
+            "Polysorbate 20",
+            "Ethylhexylglycerin"
+        ],
+        "directions": "La ficha lo identifica como sérum de noche; seguir las instrucciones del envase y del fabricante.",
+        "warnings": [
+            "Contiene retinol; revisar la etiqueta y las precauciones antes de usar.",
+            "Mantener fuera del alcance de los niños.",
+            "La fórmula puede cambiar: comprobar siempre el envase."
+        ],
+        "claims": [
+            "La ficha del fabricante indica que contiene retinol encapsulado, niacinamida, ácido hialurónico y tres ceramidas.",
+            "Sin perfume y sin aceites, según fabricante."
+        ],
+        "ingredient_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/serum-retinol-antimarcas",
+        "product_source_url": "https://www.cerave.pe/cuidado-de-la-piel/hidratantes/serum-retinol-antimarcas",
+        "verified_at": "2026-12-22",
+        "verification_status": "verified",
+        "verification_notes": "Ficha oficial CeraVe Perú: lista INCI, descripción y advertencia general revisadas; registro sanitario NSOC62335-23PE. No se registró precio ni stock. No se usa este registro para inferir idoneidad individual."
+    },
+    {
+        "id": "the-ordinary-niacinamide-10-zinc-1-intl",
+        "brand": "The Ordinary",
+        "name": "Niacinamide 10% + Zinc 1%",
+        "category": "serum",
+        "markets": [
+            "international"
+        ],
+        "product_url": "https://theordinary.com/es-us/niacinamide-10-zinc-1-serum-100436.html",
+        "ingredients": [
+            "Aqua (Water)",
+            "Niacinamide",
+            "Pentylene Glycol",
+            "Zinc PCA",
+            "Dimethyl Isosorbide",
+            "Tamarindus Indica Seed Gum",
+            "Xanthan Gum",
+            "Isoceteth-20",
+            "Ethoxydiglycol",
+            "Phenoxyethanol",
+            "Chlorphenesin"
+        ],
+        "directions": "Aplicar unas gotas en el rostro por la mañana y por la noche; usar sobre piel intacta y seguir las instrucciones completas del fabricante.",
+        "warnings": [
+            "Se recomienda una prueba de sensibilidad antes del uso.",
+            "Si aparece irritación, enjuagar, interrumpir el uso y consultar a un profesional.",
+            "La lista puede variar según región y momento; comprobar el envase."
+        ],
+        "claims": [
+            "El fabricante lo describe como sérum acuoso con niacinamida y Zinc PCA."
+        ],
+        "ingredient_source_url": "https://theordinary.com/es-us/niacinamide-10-zinc-1-serum-100436.html",
+        "product_source_url": "https://theordinary.com/es-us/niacinamide-10-zinc-1-serum-100436.html",
+        "verified_at": "2026-12-22",
+        "verification_status": "verified",
+        "verification_notes": "Ficha oficial de The Ordinary en la tienda regional de Estados Unidos: lista de ingredientes, formato, instrucciones y precauciones revisadas. Mercado etiquetado internacional por tratarse de la tienda regional global; no se afirma distribución ni disponibilidad en Perú. Precio y stock omitidos."
+    }
+]
+]
 
 
 def list_catalogue_products(
