@@ -256,6 +256,23 @@ PRODUCT_CATALOGUE: list[CatalogueProduct] = [
         "verification_status": "verified",
         "verification_notes": "Ficha oficial de The Ordinary en la tienda regional de Estados Unidos: lista de ingredientes, formato, instrucciones y precauciones revisadas. Mercado etiquetado internacional por tratarse de la tienda regional global; no se afirma distribución ni disponibilidad en Perú. Precio y stock omitidos."
     }
+    ,{
+        "id": "cerave-hydrating-facial-cleanser-pe",
+        "brand": "CeraVe",
+        "name": "Limpiador Facial Hidratante",
+        "category": "cleanser",
+        "markets": ["peru"],
+        "product_url": "https://www.cerave.pe/cuidado-de-la-piel/limpiadores/limpiador-facial-hidratante",
+        "ingredients": ["Aqua / Water / Eau", "Glycerin", "Cetearyl Alcohol", "PEG-40 Stearate", "Stearyl Alcohol", "Potassium Phosphate", "Ceramide NP", "Ceramide AP", "Ceramide EOP", "Carbomer", "Glyceryl Stearate", "Behentrimonium Methosulfate", "Sodium Lauroyl Lactylate", "Sodium Hyaluronate", "Cholesterol", "Phenoxyethanol", "Disodium EDTA", "Dipotassium Phosphate", "Tocopherol", "Phytosphingosine", "Xanthan Gum", "Cetyl Alcohol", "Polysorbate 20", "Ethylhexylglycerin"],
+        "directions": "Mojar la piel con agua tibia, masajear suavemente con movimientos circulares y enjuagar.",
+        "warnings": ["Mantener fuera del alcance de los niños.", "Suspender el uso si aparece una reacción desfavorable.", "Evitar el contacto con los ojos.", "La lista puede cambiar: comprobar siempre el envase."],
+        "claims": ["La ficha peruana lo describe para piel normal a seca.", "Sin perfume y no comedogénico, según fabricante."],
+        "ingredient_source_url": "https://www.cerave.pe/cuidado-de-la-piel/limpiadores/limpiador-facial-hidratante",
+        "product_source_url": "https://www.cerave.pe/cuidado-de-la-piel/limpiadores/limpiador-facial-hidratante",
+        "verified_at": "2026-12-22",
+        "verification_status": "verified",
+        "verification_notes": "Ficha oficial CeraVe Perú: lista INCI, modo de uso, advertencias y registro sanitario NSOC34451-18PE revisados. No se registró precio ni stock; el fabricante advierte que la fórmula puede actualizarse."
+    }
 ]
 ]
 
