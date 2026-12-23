@@ -7,13 +7,14 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .catalog import CatalogueProduct, Market, ProductCategory, list_catalogue_products
 from .auth import (
     clear_auth_cookie,
     get_current_user,
@@ -252,6 +253,29 @@ def my_profile(request: Request, db: Session = Depends(get_db)):
 def get_recommendations(payload: RecommendationRequest):
     """Return explainable, non-diagnostic routine education from stated preferences."""
     return build_recommendations(payload.model_dump())
+
+
+@app.get(
+    "/api/v1/catalogue",
+    response_model=list[CatalogueProduct],
+    tags=["catalogue"],
+)
+def get_catalogue(
+    market: Market | None = None,
+    category: ProductCategory | None = None,
+    q: str | None = Query(default=None, max_length=100),
+    limit: int = Query(default=24, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+):
+    """List verified cosmetic products; pending and rejected records stay private."""
+    products = list_catalogue_products(
+        market=market,
+        category=category,
+        query=q,
+        limit=limit,
+        offset=offset,
+    )
+    return products
 
 
 @app.post(

@@ -31,6 +31,7 @@ jobs:
       DATABASE_URL: sqlite:///./ci_skinverse.db
       JWT_SECRET_KEY: ci-only-random-test-secret
       CORS_ORIGINS: http://localhost:3000
+      PYTHONPATH: ${{ github.workspace }}/backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

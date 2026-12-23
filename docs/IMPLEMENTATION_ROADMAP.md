@@ -41,7 +41,7 @@
 - Never infer sensitive attributes or train on user images without separate explicit permission.
 
 ### Phase 5 — Catalogue and routine journey
-- Build a curated product catalogue with verified ingredients, usage instructions, source references and caveats.
+- Build a curated product catalogue with verified ingredients, usage instructions, source references and caveats. A first five-product source-reviewed seed and read-only catalogue API are now implemented on the feature branch; price and stock are omitted until independently verified.
 - Add filters, product details, routine builder (AM/PM), calendar and progress tracking.
 - Keep product recommendations transparent and avoid undisclosed paid ranking.
 
@@ -70,4 +70,4 @@
 - Zero unresolved critical privacy or safety issues before public testing.
 
 ## Current milestone
-**Milestone 3 in progress:** bilingual responsive onboarding, account sessions and profile storage, plus an initial deterministic recommendation endpoint for non-diagnostic routine education. Product catalogue, recommendation evidence review, password reset, email verification, rate limiting, deployment and image-assisted features remain future work.
+**Milestone 3 in progress:** bilingual responsive onboarding, account sessions and profile storage, plus an initial deterministic recommendation endpoint for non-diagnostic routine education. A first five-product catalogue seed and read-only catalogue API are implemented on the feature branch; broader category and market coverage, product-to-recommendation matching, password reset, email verification, rate limiting, deployment and image-assisted features remain future work.
