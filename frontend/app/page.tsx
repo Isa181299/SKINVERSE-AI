@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Activity,
   ArrowRight,
@@ -98,7 +99,7 @@ const copy = {
       "SKINVERSE AI es un concepto en etapa inicial de educación sobre el cuidado de la piel. No diagnostica, trata ni previene enfermedades y no sustituye la orientación de un profesional de salud. El análisis de fotografías mediante IA todavía no está activo en este prototipo.",
     languageLabel: "English",
   },
-} satisfies Record<Locale, Record<string, any>>;
+};
 
 const icons = [Sparkles, Droplets, CalendarDays, Activity];
 
@@ -113,10 +114,10 @@ export default function Home() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Skinverse home">
+        <Link className="brand" href="/" aria-label="Skinverse home">
           <span className="brand-mark"><Sparkles size={19} /></span>
           SKINVERSE<span className="brand-ai">AI</span>
-        </a>
+        </Link>
         <nav aria-label="Main navigation">
           <a href="#features">{t.navExplore}</a>
           <a href="#approach">{t.navApproach}</a>
@@ -165,7 +166,7 @@ export default function Home() {
           <span className="feature-count">01 — 04</span>
         </div>
         <div className="feature-grid">
-          {t.features.map((feature: {title:string;text:string;tag:string}, i:number) => {
+          {t.features.map((feature, i) => {
             const Icon = icons[i];
             return (
               <article className="feature-card" key={feature.title}>
@@ -183,7 +184,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <a className="brand footer-brand" href="/"><span className="brand-mark"><Sparkles size={17}/></span> SKINVERSE<span className="brand-ai">AI</span></a>
+        <Link className="brand footer-brand" href="/"><span className="brand-mark"><Sparkles size={17}/></span> SKINVERSE<span className="brand-ai">AI</span></Link>
         <span className="footer-note"><ShieldCheck size={14}/> {t.privacy}</span>
         <span className="copyright">© 2026 SKINVERSE AI · Concept prototype</span>
       </footer>
