@@ -17,6 +17,7 @@ type Locale = "en" | "es";
 const copy = {
   en: {
     navExplore: "Explore",
+    navCatalogue: "Catalogue",
     navApproach: "Our approach",
     getStarted: "Get started",
     account: "My account",
@@ -59,6 +60,7 @@ const copy = {
   },
   es: {
     navExplore: "Explorar",
+    navCatalogue: "Catálogo",
     navApproach: "Nuestro enfoque",
     getStarted: "Comenzar",
     account: "Mi cuenta",
@@ -119,6 +121,7 @@ export default function Home() {
           SKINVERSE<span className="brand-ai">AI</span>
         </Link>
         <nav aria-label="Main navigation">
+          <Link href="/catalogue">{t.navCatalogue}</Link>
           <a href="#features">{t.navExplore}</a>
           <a href="#approach">{t.navApproach}</a>
           <button

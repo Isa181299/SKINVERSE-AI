@@ -106,3 +106,39 @@
 .selection-criteria li{margin:5px 0;font-size:10px;line-height:1.6;color:var(--muted)}
 .selection-criteria a{color:var(--rose-dark);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .selection-criteria small{font-size:9px;color:var(--muted)}
+
+
+/* Verified product catalogue */
+.catalogue-shell{max-width:1180px;min-height:100vh;margin:0 auto;padding:0 32px;display:flex;flex-direction:column}
+.catalogue-topbar{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.catalogue-topbar .brand{color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.08em;font-weight:600}
+.catalogue-heading{padding:62px 0 28px;text-align:center}
+.catalogue-heading h1{font-family:var(--serif);font-size:clamp(38px,6vw,58px);font-weight:400;letter-spacing:-.035em;margin:14px 0}
+.catalogue-heading>p{max-width:600px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.8}
+.catalogue-filters{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,.7fr) minmax(170px,.8fr);gap:12px;padding:18px;background:#f7f3ed;border:1px solid var(--line)}
+.catalogue-filters label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:10px}
+.catalogue-filters select,.catalogue-search input{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);font:inherit;font-size:12px;border-radius:0}
+.catalogue-search{position:relative;justify-content:flex-end}
+.catalogue-search svg{position:absolute;left:12px;bottom:13px;color:var(--muted)}
+.catalogue-search input{padding-left:38px}
+.catalogue-result-line{min-height:42px;padding:14px 0;color:var(--muted);font-size:10px}
+.catalogue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:42px}
+.catalogue-card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--line);background:#fffefa}
+.catalogue-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.verified-mark{display:inline-flex;align-items:center;gap:4px;color:#61785c;text-transform:none;letter-spacing:0}
+.catalogue-brand{margin:23px 0 5px;color:var(--rose-dark);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.catalogue-card h2{min-height:48px;margin:0;color:var(--ink);font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.2}
+.catalogue-markets{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.catalogue-markets span{padding:5px 8px;background:#f4eee8;color:var(--muted);font-size:9px}
+.catalogue-price{margin:6px 0 0;color:var(--ink);font-size:11px;font-weight:600}
+.catalogue-stock{margin:5px 0 14px;color:var(--muted);font-size:9px}
+.catalogue-detail{padding:12px 0;border-top:1px solid var(--line)}
+.catalogue-detail h3{margin:0 0 6px;color:var(--ink);font-size:10px;font-weight:600}
+.catalogue-detail p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.catalogue-source{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:18px;color:var(--rose-dark);font-size:10px;text-decoration:none}
+.catalogue-source:hover{text-decoration:underline}
+.catalogue-state{padding:42px 12px;text-align:center;color:var(--muted);font-size:13px}
+.catalogue-footer{display:flex;align-items:flex-start;gap:10px;margin-top:auto;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.7}
+.catalogue-footer svg{flex:0 0 auto;color:var(--rose-dark)}
+@media(max-width:850px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.catalogue-shell{padding:0 18px}.catalogue-topbar{height:70px}.catalogue-topbar .back-link{font-size:0}.catalogue-topbar .back-link svg{width:18px;height:18px}.catalogue-topbar .brand{font-size:12px}.catalogue-heading{padding:42px 0 22px}.catalogue-filters{grid-template-columns:1fr;gap:12px}.catalogue-grid{grid-template-columns:1fr}.catalogue-card h2{min-height:0}.catalogue-footer{font-size:9px}}
